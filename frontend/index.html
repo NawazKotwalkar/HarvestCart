@@ -1,239 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HarvestCart</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HarvestCart</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/filters.css">
+  <link rel="stylesheet" href="css/cards.css">
+  <script src="js/app.js" defer></script>
 </head>
 <body>
-    <header>
-        <img src="images/logo.png" alt="HarvestCart Logo" width=100" height="70">
-        <nav>
-            <ul>
-                <li><a href="#home">Home</a></li>
-                <li><a href="#shop">Shop</a></li>
-                <li><a href="#about">About</a></li>
-            </ul>
-        </nav>
-    </header>
-    <main>
-        <section id="home">
-            <h1> Welcome to HarvestCart</h1>
-        </section>
-        <section id="shop">
-            <h2> Shop fresh products live fresh</h2>
-            <div>
-                <button>All</button>
-                <button>Fruits</button>
-                <button>Vegetables</button>
-                <button>Pulses</button>
-                <button>Spices</button>
-                <button>Millets</button>
-            </div>
-            <!-- FRUITS -->
-            <ul id="fruits">
-                <li id="apple">
-                    <h3>Apple</h3>
-                    <p>1 kg</p>
-                    <p>₹180</p>
-                    <button>Add to Cart</button>
-                </li>
+  <header>
+    <a href="#home"><img src="images/logo.png" alt="HarvestCart" width="100"></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <button type="button">Cart (<span id="cart-count">0</span>)</button>
+  </header>
 
-                <li id="banana">
-                    <h3>Banana</h3>
-                    <p>1 dozen</p>
-                    <p>₹60</p>
-                    <button>Add to Cart</button>
-                </li>
+  <main>
+    <section id="home">
+      <h1>Welcome to HarvestCart</h1>
+      <p>Fresh produce and pantry staples at today's rates.</p>
+      <a href="#shop">Shop Fresh</a>
+    </section>
 
-                <li id="mango">
-                    <h3>Mango</h3>
-                    <p>1 kg</p>
-                    <p>₹120</p>
-                    <button>Add to Cart</button>
-                </li>
+    <section id="shop">
+      <h2>Today's fresh picks</h2>
+      <div role="group" aria-label="Filter by category">
+        <button type="button" data-category="all" aria-pressed="true">All</button>
+        <button type="button" data-category="fruits" aria-pressed="false">Fruits</button>
+        <button type="button" data-category="vegetables" aria-pressed="false">Vegetables</button>
+      </div>
 
-                <li id="orange">
-                    <h3>Orange</h3>
-                    <p>1 kg</p>
-                    <p>₹80</p>
-                    <button>Add to Cart</button>
-                </li>
+      <ul id="product-list">
+        <li class="product-card" data-id="apple" data-category="fruits" data-stock="20">
+          <img src="images/products/apple.jpg" alt="Apple" width="400" height="300">
+          <p class="category">Fruits</p>
+          <h3>Apple</h3>
+          <p>1 kg</p>
+          <p class="price">₹180</p>
+          <p class="stock">In stock</p>
+          <div class="quantity">
+            <button type="button" class="decrease" aria-label="Decrease Apple quantity">−</button>
+            <span class="count" aria-live="polite">1</span>
+            <button type="button" class="increase" aria-label="Increase Apple quantity">+</button>
+          </div>
+          <button type="button" class="add-to-cart">Add to Cart</button>
+        </li>
 
-                <li id="grapes">
-                    <h3>Grapes</h3>
-                    <p>1 kg</p>
-                    <p>₹100</p>
-                    <button>Add to Cart</button>
-                </li>
-            </ul>
+        <li class="product-card" data-id="tomato" data-category="vegetables" data-stock="30">
+          <img src="images/products/tomato.jpg" alt="Tomato" width="400" height="300">
+          <p class="category">Vegetables</p>
+          <h3>Tomato</h3>
+          <p>1 kg</p>
+          <p class="price">₹35</p>
+          <p class="stock">In stock</p>
+          <div class="quantity">
+            <button type="button" class="decrease" aria-label="Decrease Tomato quantity">−</button>
+            <span class="count" aria-live="polite">1</span>
+            <button type="button" class="increase" aria-label="Increase Tomato quantity">+</button>
+          </div>
+          <button type="button" class="add-to-cart">Add to Cart</button>
+        </li>
+      </ul>
+    </section>
 
+    <section id="about">
+      <h2>About Us</h2>
+      <p>HarvestCart is a grocery store concept built to practise full-stack development.</p>
+    </section>
+  </main>
 
-            <!-- VEGETABLES -->
-            <ul id="vegetables">
-                <li id="tomato">
-                    <h3>Tomato</h3>
-                    <p>1 kg</p>
-                    <p>₹35</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="potato">
-                    <h3>Potato</h3>
-                    <p>1 kg</p>
-                    <p>₹30</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="onion">
-                    <h3>Onion</h3>
-                    <p>1 kg</p>
-                    <p>₹40</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="carrot">
-                    <h3>Carrot</h3>
-                    <p>1 kg</p>
-                    <p>₹50</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="cabbage">
-                    <h3>Cabbage</h3>
-                    <p>1 piece</p>
-                    <p>₹35</p>
-                    <button>Add to Cart</button>
-                </li>
-            </ul>
-
-
-            <!-- PULSES -->
-            <ul id="pulses">
-                <li id="toor-dal">
-                    <h3>Toor Dal</h3>
-                    <p>1 kg</p>
-                    <p>₹160</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="moong-dal">
-                    <h3>Moong Dal</h3>
-                    <p>1 kg</p>
-                    <p>₹130</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="urad-dal">
-                    <h3>Urad Dal</h3>
-                    <p>1 kg</p>
-                    <p>₹140</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="masoor-dal">
-                    <h3>Masoor Dal</h3>
-                    <p>1 kg</p>
-                    <p>₹100</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="chana-dal">
-                    <h3>Chana Dal</h3>
-                    <p>1 kg</p>
-                    <p>₹90</p>
-                    <button>Add to Cart</button>
-                </li>
-            </ul>
-
-
-            <!-- SPICES -->
-            <ul id="spices">
-                <li id="turmeric">
-                    <h3>Turmeric Powder</h3>
-                    <p>250 g</p>
-                    <p>₹45</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="red-chilli">
-                    <h3>Red Chilli Powder</h3>
-                    <p>250 g</p>
-                    <p>₹65</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="cumin">
-                    <h3>Cumin Seeds</h3>
-                    <p>250 g</p>
-                    <p>₹75</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="coriander">
-                    <h3>Coriander Seeds</h3>
-                    <p>250 g</p>
-                    <p>₹40</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="black-pepper">
-                    <h3>Black Pepper</h3>
-                    <p>100 g</p>
-                    <p>₹80</p>
-                    <button>Add to Cart</button>
-                </li>
-            </ul>
-
-
-            <!-- MILLETS -->
-            <ul id="millets">
-                <li id="bajra">
-                    <h3>Pearl Millet (Bajra)</h3>
-                    <p>1 kg</p>
-                    <p>₹55</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="jowar">
-                    <h3>Sorghum (Jowar)</h3>
-                    <p>1 kg</p>
-                    <p>₹65</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="ragi">
-                    <h3>Finger Millet (Ragi)</h3>
-                    <p>1 kg</p>
-                    <p>₹60</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="foxtail-millet">
-                    <h3>Foxtail Millet</h3>
-                    <p>1 kg</p>
-                    <p>₹110</p>
-                    <button>Add to Cart</button>
-                </li>
-
-                <li id="little-millet">
-                    <h3>Little Millet</h3>
-                    <p>1 kg</p>
-                    <p>₹100</p>
-                    <button>Add to Cart</button>
-                </li>
-            </ul>
-        </section>
-        <section id="about">
-            <h2> About Us</h2>
-            <p>HarvestCart is your go-to online marketplace for fresh products. This is a demo project for educational purposes.</p>
-        </section>
-    </main>
-    <footer>
-        <p>This is a demo project for educational purposes.</p>
-        <a href="https://github.com/NawazKotwalkar">GitHub Profile</a>
-        <a href="https://www.linkedin.com/in/nawazkotwalkar">LinkedIn</a>
-        <a href="https://nawazkotwalkar.github.io/">Personal Website</a>
-    </footer>
+  <footer>
+    <p>This is a demo project for educational purposes.</p>
+    <a href="https://github.com/NawazKotwalkar">GitHub</a>
+    <a href="https://www.linkedin.com/in/nawazkotwalkar">LinkedIn</a>
+    <a href="https://nawazkotwalkar.github.io/">Portfolio</a>
+  </footer>
 </body>
 </html>
